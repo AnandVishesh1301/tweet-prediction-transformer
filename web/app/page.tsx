@@ -13,6 +13,7 @@ export default function Home() {
     'Great meeting with Prime Minister Boris Johnson of the United Kingdom. A very productive discussion on trade, security, and NATO. The relationship between our two countries has never been stronger!'
   );
   const [loading, setLoading] = useState(false);
+  const [isTakingLong, setIsTakingLong] = useState(false);
   // Info modal for first-time visitors
   const [showInfoModal, setShowInfoModal] = useState(false);
 
@@ -30,7 +31,13 @@ export default function Home() {
   // ───────── handlers ─────────
   const generateTweet = async () => {
     setLoading(true);
+    setIsTakingLong(false);
     setOutput('');
+
+    const timer = setTimeout(() => {
+      setIsTakingLong(true);
+    }, 5000);
+
     try {
       const response = await fetch(
         'https://AnandVishesh1301-tweet-prediction-hf.hf.space/generate',
@@ -50,7 +57,10 @@ export default function Home() {
       const message = err instanceof Error ? err.message : String(err);
       setOutput('Error: ' + message);
     }
+    
+    clearTimeout(timer);
     setLoading(false);
+    setIsTakingLong(false);
   };
 
   return (
@@ -151,6 +161,11 @@ export default function Home() {
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                 </svg>
                 <span className="text-base text-[#c62828] font-semibold">Generating tweet… Please wait</span>
+                {isTakingLong && (
+                  <p className="text-sm text-gray-600 mt-3 text-center max-w-[90%] animate-pulse">
+                    Starting inference from a cold start and/or you requested more tokens, so it&apos;s taking a bit longer. hang on 🙏...
+                  </p>
+                )}
               </div>
             ) : (
               output
