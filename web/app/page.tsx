@@ -64,16 +64,22 @@ export default function Home() {
             >
               ×
             </button>
-            <h2 className="text-2xl font-bold mb-4">Welcome to Trump Tweet Generator</h2>
-            <p className="mb-2">
+            <h2 className="text-2xl font-bold mb-4 text-gray-900">Welcome to Trump Tweet Generator</h2>
+            <p className="mb-2 text-gray-800">
               This site features a character‑level transformer model I developed and trained, fine‑tuned on Trump‑style tweets via the Hugging Face Inference API.
             </p>
-            <p className="mb-4">
+            <p className="mb-4 text-gray-800">
               Adjust the sliders to control randomness (Temperature), diversity (Top-k), and tweet length (Max tokens), then click Generate Tweet.
             </p>
             <p className="text-sm text-gray-600 mt-6 border-t pt-4">
               ⚠️ Content is for entertainment purposes only and does not reflect real events or opinions.
             </p>
+            <button
+              onClick={closeInfoModal}
+              className="w-full bg-[#c62828] hover:bg-[#e53935] text-white font-bold py-3 rounded-xl mt-6 transition"
+            >
+              Proceed
+            </button>
           </div>
         </div>
       )}
@@ -88,28 +94,10 @@ export default function Home() {
                 TWEET
                 <br />
                 GENERATOR
+                <br />
+                🤖
               </h1>
-              <div className="flex items-center mt-2">
-                <p className="text-xs font-extrabold tracking-wide leading-tight mr-2">
-                  MAKE
-                  <br />
-                  AMERICA
-                  <br />
-                  GREAT
-                  <br />
-                  AGAIN
-                </p>
-                <Image
-                  src="/flag.png"
-                  alt="US flag"
-                  width={90}
-                  height={60}
-                  className="ml-2 drop-shadow-lg"
-                />
-              </div>
             </div>
-
-
             <div className="ml-4 w-36 h-36 rounded-full overflow-hidden bg-gray-300 flex-shrink-0">
               <Image
                 src="/president.png"
