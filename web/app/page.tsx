@@ -13,6 +13,7 @@ export default function Home() {
     'Great meeting with Prime Minister Boris Johnson of the United Kingdom. A very productive discussion on trade, security, and NATO. The relationship between our two countries has never been stronger!'
   );
   const [loading, setLoading] = useState(false);
+  const [isTakingLong, setIsTakingLong] = useState(false);
   // Info modal for first-time visitors
   const [showInfoModal, setShowInfoModal] = useState(false);
 
@@ -30,7 +31,13 @@ export default function Home() {
   // ───────── handlers ─────────
   const generateTweet = async () => {
     setLoading(true);
+    setIsTakingLong(false);
     setOutput('');
+
+    const timer = setTimeout(() => {
+      setIsTakingLong(true);
+    }, 5000);
+
     try {
       const response = await fetch(
         'https://AnandVishesh1301-tweet-prediction-hf.hf.space/generate',
@@ -50,7 +57,10 @@ export default function Home() {
       const message = err instanceof Error ? err.message : String(err);
       setOutput('Error: ' + message);
     }
+    
+    clearTimeout(timer);
     setLoading(false);
+    setIsTakingLong(false);
   };
 
   return (
@@ -64,16 +74,22 @@ export default function Home() {
             >
               ×
             </button>
-            <h2 className="text-2xl font-bold mb-4">Welcome to Trump Tweet Generator</h2>
-            <p className="mb-2">
+            <h2 className="text-2xl font-bold mb-4 text-gray-900">Welcome to Trump Tweet Generator</h2>
+            <p className="mb-2 text-gray-800">
               This site features a character‑level transformer model I developed and trained, fine‑tuned on Trump‑style tweets via the Hugging Face Inference API.
             </p>
-            <p className="mb-4">
+            <p className="mb-4 text-gray-800">
               Adjust the sliders to control randomness (Temperature), diversity (Top-k), and tweet length (Max tokens), then click Generate Tweet.
             </p>
             <p className="text-sm text-gray-600 mt-6 border-t pt-4">
               ⚠️ Content is for entertainment purposes only and does not reflect real events or opinions.
             </p>
+            <button
+              onClick={closeInfoModal}
+              className="w-full bg-[#c62828] hover:bg-[#e53935] text-white font-bold py-3 rounded-xl mt-6 transition"
+            >
+              Proceed
+            </button>
           </div>
         </div>
       )}
@@ -88,28 +104,10 @@ export default function Home() {
                 TWEET
                 <br />
                 GENERATOR
+                <br />
+                🤖
               </h1>
-              <div className="flex items-center mt-2">
-                <p className="text-xs font-extrabold tracking-wide leading-tight mr-2">
-                  MAKE
-                  <br />
-                  AMERICA
-                  <br />
-                  GREAT
-                  <br />
-                  AGAIN
-                </p>
-                <Image
-                  src="/flag.png"
-                  alt="US flag"
-                  width={90}
-                  height={60}
-                  className="ml-2 drop-shadow-lg"
-                />
-              </div>
             </div>
-
-
             <div className="ml-4 w-36 h-36 rounded-full overflow-hidden bg-gray-300 flex-shrink-0">
               <Image
                 src="/president.png"
@@ -163,6 +161,11 @@ export default function Home() {
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                 </svg>
                 <span className="text-base text-[#c62828] font-semibold">Generating tweet… Please wait</span>
+                {isTakingLong && (
+                  <p className="text-sm text-gray-600 mt-3 text-center max-w-[90%] animate-pulse">
+                    Starting inference from a cold start and/or you requested more tokens, so it&apos;s taking a bit longer. hang on 🙏...
+                  </p>
+                )}
               </div>
             ) : (
               output
